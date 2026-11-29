@@ -564,7 +564,7 @@ const bundle = await runScript(bundlePath, 'language-card.js');
 console.log(`Bundle smoke test passed: ${bundle.ids.length} DOM ids, ${bundle.fetchCalls.length} requests.`);
 
 const inlineStyle = readFileSync(bundlePath, 'utf8');
-const modalLabelRule = inlineStyle.match(/\.lc-modal-lang-label\\s*\\{([^}]*)\\}/);
+const modalLabelRule = inlineStyle.match(/\.lc-modal-lang-label\s*\{([^}]*)\}/);
 if (!modalLabelRule || /text-transform\\s*:\\s*uppercase/i.test(modalLabelRule[1])) {
     throw new Error('modal section labels must preserve their title-case source text');
 }
