@@ -565,7 +565,7 @@ console.log(`Bundle smoke test passed: ${bundle.ids.length} DOM ids, ${bundle.fe
 
 const inlineStyle = readFileSync(bundlePath, 'utf8');
 const modalLabelRule = inlineStyle.match(/\.lc-modal-lang-label\s*\{([^}]*)\}/);
-if (!modalLabelRule || /text-transform\\s*:\\s*uppercase/i.test(modalLabelRule[1])) {
+if (!modalLabelRule || /text-transform\s*:\s*uppercase/i.test(modalLabelRule[1])) {
     throw new Error('modal section labels must preserve their title-case source text');
 }
 if (!inlineStyle.includes('lc-injected-style') || !inlineStyle.includes('--lc-bg-card')) {
