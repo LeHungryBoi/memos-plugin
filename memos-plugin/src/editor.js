@@ -187,7 +187,7 @@ function unlockPageScroll() {
     host.innerHTML = `
       <div class="lc-explanation-panel">
         <div id="lc-explanation-section-toggles" class="lc-modal-lang-bar lc-explanation-section-toggles">
-          <span class="lc-modal-lang-label">Sections:</span>
+          <span class="lc-modal-lang-label">Explanation:</span>
           ${sectionToggles}
         </div>
         <div id="lc-explanation-inputs" class="lc-explanation-inputs" style="--lc-explanation-cols:${Math.max(1, currentSections().length)}">
@@ -208,7 +208,7 @@ function unlockPageScroll() {
   function renderEditorForType(type, values, explanations, unifiedExplanation) {
     const chips = document.getElementById('lc-modal-lang-bar');
     if (chips) {
-      chips.innerHTML = `<span class="lc-modal-lang-label">This note:</span>` + type.sections.map(s => `
+      chips.innerHTML = `<span class="lc-modal-lang-label">Language:</span>` + type.sections.map(s => `
         <button type="button" id="lc-modal-toggle-${escapeHtml(s.key)}" class="lc-modal-lang-chip active" style="border-color:${s.color}; color:${s.color}">
           ${escapeHtml(s.code)}
         </button>`).join('');

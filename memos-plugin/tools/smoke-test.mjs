@@ -283,7 +283,16 @@ async function runScript(file, label) {
     if (!env.ids.has('lc-explanation-section-toggle-en')) {
         throw new Error('each language explanation must have its own switch');
     }
+    const languageMarkup = env.htmlById.get('lc-modal-lang-bar') || '';
+    if (!languageMarkup.includes('<span class="lc-modal-lang-label">Language:</span>') ||
+        languageMarkup.includes('This note:')) {
+        throw new Error('the language section must use its title-case Language label');
+    }
     const explanationMarkup = env.htmlById.get('lc-explanation-area') || '';
+    if (!explanationMarkup.includes('<span class="lc-modal-lang-label">Explanation:</span>') ||
+        explanationMarkup.includes('Sections:')) {
+        throw new Error('the explanation section must use its title-case Explanation label');
+    }
     if (explanationMarkup.indexOf('lc-explanation-section-toggles') >
         explanationMarkup.indexOf('lc-explanation-inputs') ||
         explanationMarkup.indexOf('lc-explanation-section-toggle-en') >
@@ -555,6 +564,10 @@ const bundle = await runScript(bundlePath, 'language-card.js');
 console.log(`Bundle smoke test passed: ${bundle.ids.length} DOM ids, ${bundle.fetchCalls.length} requests.`);
 
 const inlineStyle = readFileSync(bundlePath, 'utf8');
+const modalLabelRule = inlineStyle.match(/\.lc-modal-lang-label\\s*\\{([^}]*)\\}/);
+if (!modalLabelRule || /text-transform\\s*:\\s*uppercase/i.test(modalLabelRule[1])) {
+    throw new Error('modal section labels must preserve their title-case source text');
+}
 if (!inlineStyle.includes('lc-injected-style') || !inlineStyle.includes('--lc-bg-card')) {
     throw new Error('the single-file build must inline the stylesheet');
 }

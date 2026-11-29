@@ -20,7 +20,6 @@
   font-size: 11px;
   font-weight: 600;
   color: var(--lc-text-muted);
-  text-transform: uppercase;
 }
 
 .lc-modal-lang-chip {
